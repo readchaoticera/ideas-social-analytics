@@ -2,7 +2,7 @@
 window.CI_DATA = {
   "brand": "Crooked Ideas",
   "source": "Crooked Media Weekly Social Analytics emails",
-  "generated_from": 18,
+  "generated_from": 19,
   "manual_weeks": 6,
   "placeholder_weeks": 0,
   "weeks": [
@@ -1401,6 +1401,64 @@ window.CI_DATA = {
           "platform_sum": 43369,
           "reported": 43353,
           "diff_pct": 0.0
+        }
+      },
+      "platform_rows_suspect": false,
+      "placeholder": false
+    },
+    {
+      "week_start": "2026-11-16",
+      "week_end": "2026-11-22",
+      "label": "11/16-11/22",
+      "posts": 38,
+      "totals": {
+        "followers": 39592,
+        "impressions": 952010,
+        "engagements": 34331,
+        "engagement_rate": 3.6
+      },
+      "platforms": {
+        "Instagram": {
+          "followers": 20730,
+          "impressions": 886757,
+          "engagements": 32084,
+          "engagement_rate": 3.6
+        },
+        "Threads": {
+          "followers": 2425,
+          "impressions": null,
+          "engagements": null,
+          "engagement_rate": null
+        },
+        "TikTok": {
+          "followers": 12367,
+          "impressions": 65253,
+          "engagements": 2237,
+          "engagement_rate": 3.4
+        },
+        "YouTube": {
+          "followers": 4070,
+          "impressions": null,
+          "engagements": null,
+          "engagement_rate": null
+        }
+      },
+      "source_email": "2026-11-22.eml",
+      "checks": {
+        "followers": {
+          "platform_sum": 39592,
+          "reported": 39592,
+          "diff_pct": 0.0
+        },
+        "impressions": {
+          "platform_sum": 952010,
+          "reported": 952010,
+          "diff_pct": 0.0
+        },
+        "engagements": {
+          "platform_sum": 34321,
+          "reported": 34331,
+          "diff_pct": -0.0
         }
       },
       "platform_rows_suspect": false,

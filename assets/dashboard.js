@@ -343,13 +343,18 @@
           };
         };
 
+        /* Test against the painted line, not its centreline: the stroke is
+           several pixels wide and the markers wider still, so a label that
+           clears the path by a pixel is still clipped on screen. */
+        var clearance = strokeWidth / 2 + 3;
         var clearsSegment = function (box, a, b) {
           if (!a || !b) return true;
           for (var i = 0; i <= 28; i++) {
             var t = i / 28;
             var x = a.x + (b.x - a.x) * t;
             var y = a.y + (b.y - a.y) * t;
-            if (x >= box.left - 2 && x <= box.right + 2 && y >= box.top - 2 && y <= box.bottom + 2) {
+            if (x >= box.left - clearance && x <= box.right + clearance &&
+                y >= box.top - clearance && y <= box.bottom + clearance) {
               return false;
             }
           }
@@ -415,25 +420,39 @@
       }));
     });
 
-    /* x labels */
+    /* x labels: the first sits flush left, the last flush right and always
+       wins, the rest are centred — so collisions depend on each label's span,
+       not on a fixed step. Measure them and keep what fits. */
     var charW = narrow ? 5.6 : 6.4;
     var slot = plotW / Math.max(n - 1, 1);
-    var widest = cfg.categories.reduce(function (m, c) { return Math.max(m, c.length * charW); }, 0);
-    var xStep = Math.max(1, Math.ceil((widest + 14) / slot));
-    var lastShown = -1;
-    cfg.categories.forEach(function (c, i) {
-      var show = i % xStep === 0 || i === n - 1;
-      /* the final label always wins; drop the one before it if they'd collide */
-      if (show && i === n - 1 && lastShown >= 0 && (n - 1 - lastShown) * slot < widest + 10) {
-        var prev = svg.querySelector('[data-xlab="' + lastShown + '"]');
-        if (prev) prev.remove();
-      }
-      if (!show) return;
-      lastShown = i;
-      svg.appendChild(text(c, {
-        x: xAt(i), y: h - 10, "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle",
-        fill: "var(--ink-secondary)", "font-size": narrow ? 10 : 11.5, "font-stretch": "88%",
-        "data-xlab": i
+    var fontSize = narrow ? 10 : 11.5;
+
+    var xSpan = function (i) {
+      var width = cfg.categories[i].length * charW;
+      var x = xAt(i);
+      if (i === 0) return { x: x, anchor: "start", left: x, right: x + width };
+      if (i === n - 1) return { x: x, anchor: "end", left: x - width, right: x };
+      return { x: x, anchor: "middle", left: x - width / 2, right: x + width / 2 };
+    };
+
+    var shown = [];
+    var finalLab = xSpan(n - 1);
+    var edge = -Infinity;
+    for (var xi = 0; xi < n - 1; xi++) {
+      var lab = xSpan(xi);
+      if (lab.left < edge + 8) continue;
+      if (lab.right + 8 > finalLab.left) continue;   // would crowd the last label
+      shown.push({ i: xi, lab: lab });
+      edge = lab.right;
+    }
+    if (n > 1) shown.push({ i: n - 1, lab: finalLab });
+    else shown = [{ i: 0, lab: xSpan(0) }];
+
+    shown.forEach(function (entry) {
+      svg.appendChild(text(cfg.categories[entry.i], {
+        x: entry.lab.x, y: h - 10, "text-anchor": entry.lab.anchor,
+        fill: "var(--ink-secondary)", "font-size": fontSize, "font-stretch": "88%",
+        "data-xlab": entry.i
       }));
     });
 
