@@ -14,6 +14,12 @@
           "platform": "tiktok",
           "handle": "crooked.ideas",
           "email_row": "TikTok"
+        },
+        {
+          "platform": "facebook",
+          "handle": "61565740456185",
+          "label": "Crooked Ideas page",
+          "url": "https://www.facebook.com/profile.php?id=61565740456185"
         }
       ]
     },

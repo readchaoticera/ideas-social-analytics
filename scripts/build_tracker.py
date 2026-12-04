@@ -161,7 +161,12 @@ def build(root="data", reported=None, today=None):
                 "platform": platform,
                 "platform_label": PLATFORM_LABELS.get(platform, platform),
                 "handle": handle,
-                "url": PROFILE_URLS.get(platform, "%s") % handle,
+                # A page with no @handle (a Facebook page known only by its id)
+                # carries its own label and link in accounts.json.
+                "label": account.get("label") or "@" + handle,
+                "url": account.get("url") or PROFILE_URLS.get(platform, "%s") % handle,
+                # Social Blade reports page likes for Facebook, not followers.
+                "follower_unit": {"youtube": "subscribers", "facebook": "page likes"}.get(platform, "followers"),
                 "collected": os.path.exists(path),
                 "weeks": [],
             }

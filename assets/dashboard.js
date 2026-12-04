@@ -1271,6 +1271,7 @@
   var tstate = { brand: null, range: "all", charts: [] };
   var PLATFORM_COLOR = {};
   PLATFORMS.forEach(function (p) { PLATFORM_COLOR[p.label] = p.color; });
+  PLATFORM_COLOR.Facebook = "#c96a12";
 
   function monthDay(iso) {
     var p = iso.split("-");
@@ -1420,7 +1421,7 @@
         var link = document.createElement("a");
         link.href = a.url;
         link.rel = "noopener";
-        link.textContent = "@" + a.handle;
+        link.textContent = a.label;
         th.appendChild(link);
         tr.appendChild(th);
 
@@ -1450,7 +1451,8 @@
           else cell(fmt(v));
         };
         cell(exact(a.current.followers), a.follower_step > 1
-          ? "The public count is rounded to the nearest " + a.follower_step + "." : "");
+          ? "The public count is rounded to the nearest " + a.follower_step + "."
+          : a.follower_unit !== "followers" ? "Counted in " + a.follower_unit + "." : "");
         if (full) num(rf, "follower_growth", signed);
         if (now) num(rn, "follower_growth", signed);
         if (full) num(rf, "posts", exact);
@@ -1519,11 +1521,11 @@
 
     var now = weekInProgress() || lastFullWeek();
     brand.accounts.forEach(function (a) {
-      var label = a.platform_label + " · @" + a.handle;
+      var label = a.platform_label + " · " + a.label;
       if (!a.collected) { statTile(tiles, label, "—", "not collected yet"); return; }
       var r = rowFor(a, now);
       var g = r ? r.follower_growth : null;
-      var unit = a.platform === "youtube" ? "subscribers" : "followers";
+      var unit = a.follower_unit;
       if (g === null || g === undefined) {
         statTile(tiles, label, exact(a.current.followers), unit + " · first reading " + monthDay(a.collected_since));
       } else {

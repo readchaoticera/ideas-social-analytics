@@ -1845,7 +1845,9 @@ window.CI_DATA = {
             "platform": "instagram",
             "platform_label": "Instagram",
             "handle": "crookedideas",
+            "label": "@crookedideas",
             "url": "https://www.instagram.com/crookedideas/",
+            "follower_unit": "followers",
             "collected": true,
             "weeks": [
               {
@@ -2216,7 +2218,9 @@ window.CI_DATA = {
             "platform": "tiktok",
             "platform_label": "TikTok",
             "handle": "crooked.ideas",
+            "label": "@crooked.ideas",
             "url": "https://www.tiktok.com/@crooked.ideas",
+            "follower_unit": "followers",
             "collected": true,
             "weeks": [
               {
@@ -2582,6 +2586,16 @@ window.CI_DATA = {
               "views": null,
               "likes": 339600
             }
+          },
+          {
+            "platform": "facebook",
+            "platform_label": "Facebook",
+            "handle": "61565740456185",
+            "label": "Crooked Ideas page",
+            "url": "https://www.facebook.com/profile.php?id=61565740456185",
+            "follower_unit": "page likes",
+            "collected": false,
+            "weeks": []
           }
         ]
       },
@@ -2593,7 +2607,9 @@ window.CI_DATA = {
             "platform": "instagram",
             "platform_label": "Instagram",
             "handle": "theantidoomclub",
+            "label": "@theantidoomclub",
             "url": "https://www.instagram.com/theantidoomclub/",
+            "follower_unit": "followers",
             "collected": true,
             "weeks": [
               {
@@ -2626,7 +2642,9 @@ window.CI_DATA = {
             "platform": "tiktok",
             "platform_label": "TikTok",
             "handle": "theantidoomclub",
+            "label": "@theantidoomclub",
             "url": "https://www.tiktok.com/@theantidoomclub",
+            "follower_unit": "followers",
             "collected": true,
             "weeks": [
               {
@@ -2659,7 +2677,9 @@ window.CI_DATA = {
             "platform": "youtube",
             "platform_label": "YouTube",
             "handle": "AntiDoomClub",
+            "label": "@AntiDoomClub",
             "url": "https://www.youtube.com/@AntiDoomClub",
+            "follower_unit": "subscribers",
             "collected": true,
             "weeks": [
               {
@@ -2843,7 +2863,9 @@ window.CI_DATA = {
             "platform": "instagram",
             "platform_label": "Instagram",
             "handle": "presenttense.lol",
+            "label": "@presenttense.lol",
             "url": "https://www.instagram.com/presenttense.lol/",
+            "follower_unit": "followers",
             "collected": true,
             "weeks": [
               {
@@ -2876,7 +2898,9 @@ window.CI_DATA = {
             "platform": "tiktok",
             "platform_label": "TikTok",
             "handle": "presenttense.lol",
+            "label": "@presenttense.lol",
             "url": "https://www.tiktok.com/@presenttense.lol",
+            "follower_unit": "followers",
             "collected": true,
             "weeks": [
               {
