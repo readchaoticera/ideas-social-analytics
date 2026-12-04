@@ -5,7 +5,9 @@ Usage: python3 scripts/collect_socialblade.py [--history default|extended|archiv
                                               [--only platform:handle] [--strict]
 
 Credentials come from the environment, never from arguments or files:
-SB_CLIENT_ID and SB_TOKEN (GitHub Actions secrets in the weekly workflow).
+SB_CLIENT_ID and SB_TOKEN, or SOCIALBLADE_CLIENT_ID and SOCIALBLADE_TOKEN — the
+names the 2028socialtracker cloud environment already defines, so the same
+saved credentials serve both projects.
 
 Each call returns the account's current totals and a daily history — 30 days at
 the default level, which costs the fewest credits — so one run a week still
@@ -138,10 +140,12 @@ def main():
     ap.add_argument("--base-url", default=API, help=argparse.SUPPRESS)
     args = ap.parse_args()
 
-    client_id = os.environ.get("SB_CLIENT_ID", "").strip()
-    token = os.environ.get("SB_TOKEN", "").strip()
+    env = os.environ.get
+    client_id = (env("SB_CLIENT_ID") or env("SOCIALBLADE_CLIENT_ID") or "").strip()
+    token = (env("SB_TOKEN") or env("SOCIALBLADE_TOKEN") or "").strip()
     if not client_id or not token:
-        sys.exit("SB_CLIENT_ID and SB_TOKEN must be set in the environment.")
+        sys.exit("No Social Blade credentials in the environment: set SB_CLIENT_ID and "
+                 "SB_TOKEN, or SOCIALBLADE_CLIENT_ID and SOCIALBLADE_TOKEN.")
 
     with open(args.accounts) as fh:
         brands = json.load(fh)["brands"]
@@ -191,6 +195,20 @@ def main():
         lines += ["", "Credits remaining: %s" % format(credits, ",")]
     report = "\n".join(lines)
     print(report)
+
+    # A record of the run itself, so what was and was not collected can be read
+    # from the repository rather than from a log that scrolls away.
+    os.makedirs(args.out, exist_ok=True)
+    with open(os.path.join(args.out, "last-run.json"), "w") as fh:
+        json.dump({
+            "date": today,
+            "history": args.history,
+            "collected": [{"brand": b, "platform": p, "handle": h, "totals": t, "days_stored": d}
+                          for b, p, h, t, d in rows],
+            "failed": [{"brand": b, "platform": p, "handle": h, "reason": r} for b, p, h, r in failed],
+            "credits_remaining": credits,
+        }, fh, indent=2)
+        fh.write("\n")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a") as fh:
