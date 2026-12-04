@@ -1849,6 +1849,7 @@ window.CI_DATA = {
             "url": "https://www.instagram.com/crookedideas/",
             "follower_unit": "followers",
             "collected": true,
+            "note": null,
             "weeks": [
               {
                 "week_start": "2026-06-01",
@@ -2222,6 +2223,7 @@ window.CI_DATA = {
             "url": "https://www.tiktok.com/@crooked.ideas",
             "follower_unit": "followers",
             "collected": true,
+            "note": null,
             "weeks": [
               {
                 "week_start": "2026-06-01",
@@ -2595,6 +2597,7 @@ window.CI_DATA = {
             "url": "https://www.facebook.com/profile.php?id=61565740456185",
             "follower_unit": "page likes",
             "collected": false,
+            "note": "not readable yet: Social Blade does not index this page",
             "weeks": []
           }
         ]
@@ -2611,6 +2614,7 @@ window.CI_DATA = {
             "url": "https://www.instagram.com/theantidoomclub/",
             "follower_unit": "followers",
             "collected": true,
+            "note": null,
             "weeks": [
               {
                 "week_start": "2026-11-30",
@@ -2646,6 +2650,7 @@ window.CI_DATA = {
             "url": "https://www.tiktok.com/@theantidoomclub",
             "follower_unit": "followers",
             "collected": true,
+            "note": null,
             "weeks": [
               {
                 "week_start": "2026-11-30",
@@ -2681,6 +2686,7 @@ window.CI_DATA = {
             "url": "https://www.youtube.com/@AntiDoomClub",
             "follower_unit": "subscribers",
             "collected": true,
+            "note": null,
             "weeks": [
               {
                 "week_start": "2026-09-14",
@@ -2867,6 +2873,7 @@ window.CI_DATA = {
             "url": "https://www.instagram.com/presenttense.lol/",
             "follower_unit": "followers",
             "collected": true,
+            "note": null,
             "weeks": [
               {
                 "week_start": "2026-11-30",
@@ -2902,6 +2909,7 @@ window.CI_DATA = {
             "url": "https://www.tiktok.com/@presenttense.lol",
             "follower_unit": "followers",
             "collected": true,
+            "note": null,
             "weeks": [
               {
                 "week_start": "2026-11-30",

@@ -168,6 +168,8 @@ def build(root="data", reported=None, today=None):
                 # Social Blade reports page likes for Facebook, not followers.
                 "follower_unit": {"youtube": "subscribers", "facebook": "page likes"}.get(platform, "followers"),
                 "collected": os.path.exists(path),
+                # Why an account has no readings, when that is known.
+                "note": account.get("note"),
                 "weeks": [],
             }
             history = email_weeks(reported or [], account["email_row"]) if account.get("email_row") else []

@@ -171,6 +171,11 @@ def main():
             platform, handle = account["platform"], account["handle"]
             if args.only and ("%s:%s" % (platform, handle)) not in args.only:
                 continue
+            # An account marked "collect": false is known not to be on Social
+            # Blade; asking again every week would only spend credits. Naming it
+            # with --only still tries, to check whether that has changed.
+            if account.get("collect") is False and not args.only:
+                continue
             if platform not in DAILY_FIELDS:
                 failed.append((brand["name"], platform, handle, "platform not supported by Social Blade"))
                 continue

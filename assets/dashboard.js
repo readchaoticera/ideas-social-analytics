@@ -1437,7 +1437,7 @@
           var td = document.createElement("td");
           td.colSpan = heads.length - 1;
           td.className = "flagged";
-          td.textContent = "not collected yet";
+          td.textContent = a.note || "not collected yet";
           tr.appendChild(td);
           tbody.appendChild(tr);
           return;
@@ -1522,7 +1522,7 @@
     var now = weekInProgress() || lastFullWeek();
     brand.accounts.forEach(function (a) {
       var label = a.platform_label + " · " + a.label;
-      if (!a.collected) { statTile(tiles, label, "—", "not collected yet"); return; }
+      if (!a.collected) { statTile(tiles, label, "—", a.note || "not collected yet"); return; }
       var r = rowFor(a, now);
       var g = r ? r.follower_growth : null;
       var unit = a.follower_unit;

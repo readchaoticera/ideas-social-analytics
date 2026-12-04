@@ -19,7 +19,9 @@
           "platform": "facebook",
           "handle": "61565740456185",
           "label": "Crooked Ideas page",
-          "url": "https://www.facebook.com/profile.php?id=61565740456185"
+          "url": "https://www.facebook.com/profile.php?id=61565740456185",
+          "collect": false,
+          "note": "not readable yet: Social Blade does not index this page"
         }
       ]
     },
