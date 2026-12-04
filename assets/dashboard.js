@@ -25,7 +25,7 @@
     if (n === null || n === undefined) return "—";
     var abs = Math.abs(n);
     if (abs >= 1e6) return trimZero(n / 1e6, abs >= 1e7 ? 0 : 1) + "M";
-    if (abs >= 1e3) return trimZero(n / 1e3, abs >= 1e4 ? 0 : 0) + "K";
+    if (abs >= 1e3) return trimZero(n / 1e3, abs >= 1e4 ? 0 : 1) + "K";
     return String(Math.round(n));
   }
 
@@ -548,7 +548,7 @@
     while (tip.firstChild) tip.removeChild(tip.firstChild);
     var head = document.createElement("div");
     head.className = "tip-head";
-    head.textContent = cfg.categories[i] + " · 2026";
+    head.textContent = cfg.categories[i] + " · " + (cfg.years ? cfg.years[i] : "2026");
     tip.appendChild(head);
 
     rows.forEach(function (r) {
@@ -585,10 +585,19 @@
       var prov = document.createElement("div");
       prov.className = "tip-note";
       var week = WEEKS[WEEKS.length - slice().length + i];
-      prov.textContent = week && week.coverage_note
-        ? "Placeholder — " + week.coverage_note
-        : "Placeholder — no weekly email for this week yet.";
+      prov.textContent = cfg.provisionalNote
+        ? cfg.provisionalNote
+        : week && week.coverage_note
+          ? "Placeholder — " + week.coverage_note
+          : "Placeholder — no weekly email for this week yet.";
       tip.appendChild(prov);
+    }
+
+    if (cfg.notes && cfg.notes[i]) {
+      var extra = document.createElement("div");
+      extra.className = "tip-note";
+      extra.textContent = cfg.notes[i];
+      tip.appendChild(extra);
     }
 
     if (cfg.flags && cfg.flags[i] && cfg.series.length > 1) {
@@ -679,7 +688,7 @@
     section.className = "card";
     var eyebrow = document.createElement("p");
     eyebrow.className = "card-eyebrow";
-    eyebrow.textContent = "Crooked Ideas Weekly Social Analytics";
+    eyebrow.textContent = opts.eyebrow || "Crooked Ideas Weekly Social Analytics";
     var h3 = document.createElement("h3");
     h3.textContent = opts.title;
     var sub = document.createElement("p");
@@ -1225,6 +1234,7 @@
       "Weeks ending " + md(first.week_end) + " – " + md(last.week_end) +
       "/" + year + " · Instagram + Threads + TikTok totals · " + WEEKS.length + " weekly reports";
     document.getElementById("latest-week").textContent = weekLabel(last);
+    document.getElementById("era-last").textContent = weekLabel(last);
     document.getElementById("dek-range").textContent =
       "from the week of " + md(first.week_start) + " through the week of " + md(last.week_start);
     document.getElementById("source-range").textContent =
@@ -1250,6 +1260,458 @@
     }
   }
 
+
+  /* ---------------- brand tracker ---------------- */
+
+  /* Every brand's accounts, read from public sources by the weekly collection
+     (scripts/collect.sh) rather than from the email. A figure that needs two
+     readings is null until both exist, and is shown as a dash, never as zero. */
+
+  var TRACKER = DATA.tracker || { weeks: [], brands: [] };
+  var tstate = { brand: null, range: "all", charts: [] };
+  var PLATFORM_COLOR = {};
+  PLATFORMS.forEach(function (p) { PLATFORM_COLOR[p.label] = p.color; });
+
+  function monthDay(iso) {
+    var p = iso.split("-");
+    return Number(p[1]) + "/" + Number(p[2]);
+  }
+
+  function signed(n) {
+    if (n === null || n === undefined) return "—";
+    return (n > 0 ? "+" : n < 0 ? "−" : "") + exact(Math.abs(n));
+  }
+
+  function rowFor(account, week) {
+    if (!week) return null;
+    for (var i = 0; i < account.weeks.length; i++) {
+      if (account.weeks[i].week_start === week.week_start) return account.weeks[i];
+    }
+    return null;
+  }
+
+  function allAccounts() {
+    var out = [];
+    TRACKER.brands.forEach(function (b) {
+      b.accounts.forEach(function (a) { out.push(a); });
+    });
+    return out;
+  }
+
+  function lastFullWeek() {
+    var done = TRACKER.weeks.filter(function (w) { return !w.in_progress; });
+    return done.length ? done[done.length - 1] : null;
+  }
+
+  function weekInProgress() {
+    var last = TRACKER.weeks[TRACKER.weeks.length - 1];
+    return last && last.in_progress ? last : null;
+  }
+
+  /* Sum a weekly figure over the accounts that have one, and say how many did. */
+  function sumOver(accounts, week, key) {
+    var total = 0, n = 0;
+    accounts.forEach(function (a) {
+      var r = rowFor(a, week);
+      if (r && r[key] !== null && r[key] !== undefined) { total += r[key]; n += 1; }
+    });
+    return { total: n ? total : null, n: n, of: accounts.length };
+  }
+
+  function statTile(host, label, value, detail, tone) {
+    var d = document.createElement("div");
+    d.className = "tile";
+    var l = document.createElement("p");
+    l.className = "tile-label";
+    l.textContent = label;
+    var v = document.createElement("p");
+    v.className = "tile-value";
+    v.textContent = value;
+    var sub = document.createElement("p");
+    sub.className = "tile-delta";
+    if (tone) {
+      var span = document.createElement("span");
+      span.className = tone.dir;
+      span.textContent = tone.text;
+      sub.appendChild(span);
+      sub.appendChild(document.createTextNode(detail ? " " + detail : ""));
+    } else {
+      sub.textContent = detail || "";
+    }
+    d.appendChild(l);
+    d.appendChild(v);
+    d.appendChild(sub);
+    host.appendChild(d);
+  }
+
+  function dirOf(n) { return n > 0 ? "up" : n < 0 ? "down" : "flat"; }
+
+  function coverage(s) {
+    return s.n === s.of ? "all " + s.of + " accounts" : s.n + " of " + s.of + " accounts measured";
+  }
+
+  function buildTrackerOverview() {
+    var accounts = allAccounts().filter(function (a) { return a.collected; });
+    var full = lastFullWeek();
+    var now = weekInProgress();
+    var tiles = document.getElementById("tracker-tiles");
+
+    var followers = accounts.reduce(function (t, a) { return t + (a.current.followers || 0); }, 0);
+    statTile(tiles, "Combined followers", exact(followers),
+      accounts.length + " accounts · " + TRACKER.brands.length + " brands");
+
+    if (full) {
+      var g = sumOver(accounts, full, "follower_growth");
+      statTile(tiles, "Follower change · " + weekLabel(full), signed(g.total), coverage(g));
+      var p = sumOver(accounts, full, "posts");
+      statTile(tiles, "Posts · " + weekLabel(full), p.total === null ? "—" : exact(p.total), coverage(p));
+    }
+    if (now) {
+      var gn = sumOver(accounts, now, "follower_growth");
+      statTile(tiles, "This week so far", signed(gn.total),
+        coverage(gn) + " · through " + monthDay(TRACKER.as_of));
+    }
+
+    /* accounts at a glance */
+    var host = document.getElementById("tracker-table");
+    var wrap = document.createElement("div");
+    wrap.className = "table-wrap";
+    var table = document.createElement("table");
+    var cap = document.createElement("caption");
+    cap.textContent = "Every account, as of " + monthDay(TRACKER.as_of);
+    table.appendChild(cap);
+    var heads = ["Account", "Followers"];
+    if (full) heads.push("Change " + weekLabel(full));
+    if (now) heads.push("Change this week");
+    if (full) heads.push("Posts " + weekLabel(full));
+    if (now) heads.push("Posts this week");
+    if (full) heads.push("Views " + weekLabel(full));
+    var thead = document.createElement("thead");
+    var hr = document.createElement("tr");
+    heads.forEach(function (h) {
+      var th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = h;
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+
+    var tbody = document.createElement("tbody");
+    TRACKER.brands.forEach(function (b) {
+      var gr = document.createElement("tr");
+      gr.className = "group";
+      var gh = document.createElement("th");
+      gh.colSpan = heads.length;
+      gh.scope = "colgroup";
+      gh.textContent = b.name;
+      gr.appendChild(gh);
+      tbody.appendChild(gr);
+
+      b.accounts.forEach(function (a) {
+        var tr = document.createElement("tr");
+        var th = document.createElement("th");
+        th.scope = "row";
+        var dot = document.createElement("span");
+        dot.className = "dot";
+        dot.style.background = PLATFORM_COLOR[a.platform_label] || INK;
+        th.appendChild(dot);
+        th.appendChild(document.createTextNode(a.platform_label + " "));
+        var link = document.createElement("a");
+        link.href = a.url;
+        link.rel = "noopener";
+        link.textContent = "@" + a.handle;
+        th.appendChild(link);
+        tr.appendChild(th);
+
+        var cell = function (textValue, title, muted) {
+          var td = document.createElement("td");
+          td.textContent = textValue;
+          if (title) td.title = title;
+          if (muted) td.className = "flagged";
+          tr.appendChild(td);
+        };
+
+        if (!a.collected) {
+          var td = document.createElement("td");
+          td.colSpan = heads.length - 1;
+          td.className = "flagged";
+          td.textContent = "not collected yet";
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        var began = "First reading " + monthDay(a.collected_since) + " — a change needs a second one.";
+        var rf = rowFor(a, full), rn = rowFor(a, now);
+        var num = function (r, key, fmt) {
+          var v = r ? r[key] : null;
+          if (v === null || v === undefined) cell("—", began, true);
+          else cell(fmt(v));
+        };
+        cell(exact(a.current.followers), a.follower_step > 1
+          ? "The public count is rounded to the nearest " + a.follower_step + "." : "");
+        if (full) num(rf, "follower_growth", signed);
+        if (now) num(rn, "follower_growth", signed);
+        if (full) num(rf, "posts", exact);
+        if (now) num(rn, "posts", exact);
+        if (full) {
+          if (a.platform === "youtube") num(rf, "views", exact);
+          else cell("not public", a.platform_label + " does not publish view counts for an account.", true);
+        }
+        tbody.appendChild(tr);
+      });
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    host.appendChild(wrap);
+
+    document.getElementById("tracker-asof").textContent = monthDay(TRACKER.as_of);
+  }
+
+  function brandWeeks(brand) {
+    var first = null;
+    brand.accounts.forEach(function (a) {
+      if (a.weeks.length && (first === null || a.weeks[0].week_start < first)) first = a.weeks[0].week_start;
+    });
+    var ws = TRACKER.weeks.filter(function (w) { return first !== null && w.week_start >= first; });
+    if (tstate.range !== "all") ws = ws.slice(Math.max(0, ws.length - tstate.range));
+    return ws;
+  }
+
+  function accountSeries(brand, ws, key) {
+    return brand.accounts.filter(function (a) {
+      return ws.some(function (w) {
+        var r = rowFor(a, w);
+        return r && r[key] !== null && r[key] !== undefined;
+      });
+    }).map(function (a) {
+      return {
+        key: a.platform,
+        label: a.platform_label,
+        color: PLATFORM_COLOR[a.platform_label] || INK,
+        values: ws.map(function (w) {
+          var r = rowFor(a, w);
+          return r && r[key] !== undefined ? r[key] : null;
+        })
+      };
+    });
+  }
+
+  function notesFor(brand, ws, key) {
+    return ws.map(function (w) {
+      var out = [];
+      brand.accounts.forEach(function (a) {
+        var r = rowFor(a, w);
+        if (r && r.notes && r.notes[key]) out.push(a.platform_label + ": " + r.notes[key]);
+      });
+      return out.join(" ");
+    });
+  }
+
+  function buildBrand() {
+    var brand = TRACKER.brands.filter(function (b) { return b.key === tstate.brand; })[0];
+    var tiles = document.getElementById("brand-tiles");
+    var grid = document.getElementById("brand-grid");
+    tstate.charts.forEach(function (c) { c.ro.disconnect(); });
+    tstate.charts = [];
+    [tiles, grid].forEach(function (n) { while (n.firstChild) n.removeChild(n.firstChild); });
+
+    var now = weekInProgress() || lastFullWeek();
+    brand.accounts.forEach(function (a) {
+      var label = a.platform_label + " · @" + a.handle;
+      if (!a.collected) { statTile(tiles, label, "—", "not collected yet"); return; }
+      var r = rowFor(a, now);
+      var g = r ? r.follower_growth : null;
+      var unit = a.platform === "youtube" ? "subscribers" : "followers";
+      if (g === null || g === undefined) {
+        statTile(tiles, label, exact(a.current.followers), unit + " · first reading " + monthDay(a.collected_since));
+      } else {
+        statTile(tiles, label, exact(a.current.followers),
+          unit + (now.in_progress ? " this week so far" : " in " + weekLabel(now)),
+          { dir: dirOf(g), text: signed(g) });
+      }
+    });
+
+    var ws = brandWeeks(brand);
+    var cats = ws.map(weekLabel);
+    var years = ws.map(function (w) { return w.week_end.slice(0, 4); });
+    var prov = ws.map(function (w) { return w.in_progress; });
+    var eyebrow = brand.name + " · Brand tracker";
+    var emailEra = brand.accounts.some(function (a) {
+      return a.weeks.some(function (w) { return w.source === "email"; });
+    });
+    var rounded = brand.accounts.filter(function (a) { return a.follower_step > 1; })
+      .map(function (a) { return a.platform_label + " to the nearest " + a.follower_step; });
+
+    if (ws.length < 2) {
+      var note = document.createElement("section");
+      note.className = "card empty";
+      var e = document.createElement("p");
+      e.className = "card-eyebrow";
+      e.textContent = eyebrow;
+      var h = document.createElement("h3");
+      h.textContent = "First reading taken " + monthDay(TRACKER.as_of);
+      var p = document.createElement("p");
+      p.className = "card-sub";
+      p.textContent = "Weekly change, posts per week and the trend lines need a second reading. " +
+        "They appear here after the next weekly collection.";
+      note.appendChild(e);
+      note.appendChild(h);
+      note.appendChild(p);
+      grid.appendChild(note);
+      return;
+    }
+
+    var common = { categories: cats, years: years, provisional: prov, eyebrow: eyebrow,
+      provisionalNote: "Week in progress — figures so far." };
+    var add = function (opts) {
+      for (var k in common) if (!(k in opts)) opts[k] = common[k];
+      /* Start each chart at its own first measured week: post and view counts
+         begin when collection did, months after the follower history. */
+      var from = 0;
+      while (from < ws.length - 2 && opts.series.every(function (s) {
+        return s.values[from] === null || s.values[from] === undefined;
+      })) from += 1;
+      if (from) {
+        ["categories", "years", "provisional", "notes"].forEach(function (k) {
+          if (opts[k]) opts[k] = opts[k].slice(from);
+        });
+        opts.series = opts.series.map(function (s) {
+          var c = {};
+          for (var k in s) c[k] = s[k];
+          c.values = s.values.slice(from);
+          return c;
+        });
+      }
+      if (opts.series.length === 1) {
+        opts.fill = opts.series[0].color;
+        opts.labelAll = true;
+      }
+      tstate.charts.push(card(grid, opts));
+    };
+
+    var followers = accountSeries(brand, ws, "followers");
+    if (followers.length) add({
+      title: "Followers",
+      sub: "Follower or subscriber count at the end of each week, one line per account",
+      series: followers,
+      unit: "followers",
+      foot: [
+        emailEra ? "Weeks the weekly email covered use its counts; later weeks are read from the public profile." : "",
+        rounded.length ? "Public counts are rounded: " + rounded.join(", ") + "." : ""
+      ].join(" ").trim()
+    });
+
+    var growth = accountSeries(brand, ws, "follower_growth");
+    if (growth.length) add({
+      title: "Weekly follower change",
+      sub: "Net followers gained or lost each week",
+      series: growth,
+      unit: "net followers",
+      foot: rounded.length ? "A rounded public count moves in steps, so small weekly changes on those accounts read as zero." : ""
+    });
+
+    var posts = accountSeries(brand, ws, "posts");
+    if (posts.length) add({
+      title: "Posts per week",
+      sub: "New posts published each week, one line per account",
+      series: posts,
+      zeroBased: true,
+      unit: "posts",
+      notes: notesFor(brand, ws, "posts"),
+      foot: "Counted from the change in each profile's post total. Weeks before an account was first read have no count."
+    });
+
+    var views = accountSeries(brand, ws, "views");
+    if (views.length) add({
+      title: "YouTube views per week",
+      sub: "Views added to the channel's public lifetime total each week",
+      series: views,
+      zeroBased: true,
+      unit: "views",
+      notes: notesFor(brand, ws, "views"),
+      foot: "YouTube is the only platform here that publishes views. Instagram and TikTok do not."
+    });
+
+    var likes = accountSeries(brand, ws, "likes");
+    if (likes.length) add({
+      title: "TikTok likes per week",
+      sub: "Likes added to the account's public lifetime total each week",
+      series: likes,
+      zeroBased: true,
+      unit: "likes",
+      notes: notesFor(brand, ws, "likes"),
+      foot: "The public like total is rounded to the nearest 100. Likes are the one engagement figure TikTok publishes."
+    });
+  }
+
+  function trackerCsv() {
+    var lines = [["brand", "platform", "handle", "week_start", "week_end", "in_progress", "source",
+      "followers", "follower_change", "posts", "views", "likes"].join(",")];
+    TRACKER.brands.forEach(function (b) {
+      b.accounts.forEach(function (a) {
+        a.weeks.forEach(function (w) {
+          lines.push([b.name, a.platform_label, a.handle, w.week_start, w.week_end,
+            w.in_progress ? "yes" : "no", w.source === "email" ? "weekly email" : "collected",
+            w.followers, w.follower_growth, w.posts, w.views, w.likes].map(function (v) {
+            return v === null || v === undefined ? "" : String(v);
+          }).join(","));
+        });
+      });
+    });
+    return lines.join("\n") + "\n";
+  }
+
+  function download(name, body) {
+    var blob = new Blob([body], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function buildTracker() {
+    var section = document.getElementById("tracker");
+    if (!TRACKER.brands.length || !TRACKER.as_of) { section.hidden = true; return; }
+    buildTrackerOverview();
+
+    var seg = document.getElementById("brand-seg");
+    tstate.brand = TRACKER.brands[0].key;
+    TRACKER.brands.forEach(function (b, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = b.name;
+      btn.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      btn.addEventListener("click", function () {
+        tstate.brand = b.key;
+        Array.prototype.forEach.call(seg.children, function (x) {
+          x.setAttribute("aria-pressed", x === btn ? "true" : "false");
+        });
+        buildBrand();
+      });
+      seg.appendChild(btn);
+    });
+    document.querySelectorAll("[data-brand-range]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        tstate.range = b.dataset.brandRange === "all" ? "all" : Number(b.dataset.brandRange);
+        document.querySelectorAll("[data-brand-range]").forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        buildBrand();
+      });
+    });
+    document.getElementById("tracker-csv").addEventListener("click", function () {
+      download("crooked-ideas-brand-tracker.csv", trackerCsv());
+    });
+    buildBrand();
+  }
+
+  buildTracker();
   buildTiles();
   buildCharts();
   buildAudience();

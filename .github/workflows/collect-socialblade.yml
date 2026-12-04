@@ -1,23 +1,13 @@
-name: Collect from Social Blade
+name: Collect brand statistics
 
-# Fetches every account in data/accounts.json from Social Blade and commits the
-# updated series. Weekly is enough: each call returns 30 days of daily history,
-# so the stored series stays daily and a missed run heals on the next one.
+# Runs the weekly collection (scripts/collect.sh) and commits the result.
 #
-# Needs two repository secrets: SB_CLIENT_ID and SB_TOKEN.
+# Manual only. The collection normally runs from the Claude Code cloud
+# environment that holds the Social Blade credentials; this workflow is the
+# fallback, and needs two repository secrets first: SB_CLIENT_ID and SB_TOKEN.
 
 on:
-  schedule:
-    # Mondays 15:00 UTC, after the Mon-Sun week has closed and Social Blade has
-    # had time to post Sunday's numbers.
-    - cron: '0 15 * * 1'
   workflow_dispatch:
-    inputs:
-      history:
-        description: 'History depth. Deeper costs more credits; use for a one-off backfill.'
-        type: choice
-        default: default
-        options: [default, extended, archive]
 
 permissions:
   contents: write
@@ -41,19 +31,18 @@ jobs:
         env:
           SB_CLIENT_ID: ${{ secrets.SB_CLIENT_ID }}
           SB_TOKEN: ${{ secrets.SB_TOKEN }}
-          HISTORY: ${{ inputs.history || 'default' }}
-        run: python3 scripts/collect_socialblade.py --history "$HISTORY"
+        run: scripts/collect.sh
 
       - name: Commit if anything changed
         run: |
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/socialblade
+          git add data assets/data.js
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
           fi
-          git commit -m "Collect Social Blade statistics for $(date -u +%Y-%m-%d)"
+          git commit -m "Collect brand statistics for $(date -u +%Y-%m-%d)"
           git pull --rebase --autostash
           git push

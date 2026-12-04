@@ -5,25 +5,50 @@
       "key": "crooked-ideas",
       "name": "Crooked Ideas",
       "accounts": [
-        { "platform": "instagram", "handle": "crookedideas" },
-        { "platform": "tiktok", "handle": "crooked.ideas" }
+        {
+          "platform": "instagram",
+          "handle": "crookedideas",
+          "email_row": "Instagram"
+        },
+        {
+          "platform": "tiktok",
+          "handle": "crooked.ideas",
+          "email_row": "TikTok"
+        }
       ]
     },
     {
       "key": "anti-doom-club",
       "name": "Anti-Doom Club",
       "accounts": [
-        { "platform": "instagram", "handle": "theantidoomclub" },
-        { "platform": "tiktok", "handle": "theantidoomclub" },
-        { "platform": "youtube", "handle": "AntiDoomClub", "query": "UCv_-5FdqntUc30Eutu5iBOQ" }
+        {
+          "platform": "instagram",
+          "handle": "theantidoomclub"
+        },
+        {
+          "platform": "tiktok",
+          "handle": "theantidoomclub"
+        },
+        {
+          "platform": "youtube",
+          "handle": "AntiDoomClub",
+          "query": "UCv_-5FdqntUc30Eutu5iBOQ",
+          "email_row": "YouTube"
+        }
       ]
     },
     {
       "key": "present-tense",
       "name": "Present Tense",
       "accounts": [
-        { "platform": "instagram", "handle": "presenttense.lol" },
-        { "platform": "tiktok", "handle": "presenttense.lol" }
+        {
+          "platform": "instagram",
+          "handle": "presenttense.lol"
+        },
+        {
+          "platform": "tiktok",
+          "handle": "presenttense.lol"
+        }
       ]
     }
   ]

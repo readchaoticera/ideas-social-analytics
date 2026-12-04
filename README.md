@@ -1,9 +1,15 @@
-# Crooked Ideas — Weekly Social Analytics
+# Crooked Ideas — Social Analytics
 
 An interactive dashboard of Crooked Ideas social performance, built for GitHub Pages.
-It plots the numbers reported in the weekly *Weekly Social Analytics* leadership
-emails: posts, impressions, engagements, followers and engagement rate — with
-Instagram, TikTok and Threads broken out.
+It has two parts:
+
+- **Brand tracker** — followers, posts and views for every Crooked Ideas brand
+  (Crooked Ideas, Anti-Doom Club, Present Tense), read each week from public
+  sources with no login to any account.
+- **Weekly email report** — the numbers the *Weekly Social Analytics* leadership
+  email reported for the main Crooked Ideas accounts from June through November
+  2026: posts, impressions, engagements, followers and engagement rate. The email
+  has ended, so this part is a closed record.
 
 ## What's here
 
@@ -21,8 +27,11 @@ scripts/ingest_email.py  keeps one email's Crooked Ideas section in data/emails/
 scripts/gmail-forwarder.gs  Apps Script that forwards the weekly email to GitHub
 data/emails/             the stored Crooked Ideas sections, one file per week
 data/accounts.json       the accounts tracked, grouped by brand
-data/socialblade/        daily series per account, collected from Social Blade
-scripts/collect_socialblade.py  fetches every account in accounts.json
+data/series/             one file per account: its daily readings, whatever the source
+scripts/collect.sh       the weekly collection, start to finish
+scripts/collect_socialblade.py    reads every account from Social Blade
+scripts/collect_tiktok_public.py  reads each TikTok account's public profile
+scripts/build_tracker.py  turns the daily readings into weekly figures per account
 .github/workflows/       the Action that ingests an email and rebuilds the data
 ```
 
@@ -65,33 +74,58 @@ up — charts, tiles, table and CSV all read the same file.
 the same parser reads it. That is what lives in `data/emails/`, which is why the
 full dataset can be rebuilt from this repository alone.
 
-## Collecting from Social Blade
+## The weekly collection
 
-The weekly email ended in December 2026. Its replacement reads public statistics
-from Social Blade, which needs no login to any of the accounts themselves.
+The weekly email ended after the week of 11/23–11/29/2026. Its replacement reads
+public statistics, which needs no login to any of the accounts themselves:
 
-`data/accounts.json` lists the accounts by brand. The **Collect from Social
-Blade** workflow fetches each one every Monday and commits the result to
-`data/socialblade/`, one file per account holding its daily series. It needs two
-repository secrets — **Settings → Secrets and variables → Actions**:
+```
+scripts/collect.sh
+```
 
-- `SB_CLIENT_ID` and `SB_TOKEN`, from the Social Blade API dashboard.
+That runs three steps and rebuilds what the dashboard loads:
 
-Run it by hand from the Actions tab at any time; the `history` input pulls a
-deeper backfill at a higher credit cost. To track a new account, add it to
-`data/accounts.json`.
+1. `collect_socialblade.py` — follower and post counts (and YouTube views) for
+   every account in `data/accounts.json`, with 30 days of daily history per call,
+   so a missed week heals on the next run. Needs `SOCIALBLADE_CLIENT_ID` and
+   `SOCIALBLADE_TOKEN` in the environment (`SB_CLIENT_ID` / `SB_TOKEN` also work).
+   One credit per account per run.
+2. `collect_tiktok_public.py` — each TikTok profile's own public page, for its
+   exact video count and for accounts too small for Social Blade to index. No
+   credentials.
+3. `parse_emails.py` — rebuilds `data/crooked-ideas.json` and `assets/data.js`,
+   now including the tracker's weekly figures from `build_tracker.py`.
 
-What Social Blade carries, and what it does not:
+Readings land in `data/series/<platform>/<handle>.json`. Commit `data/` and
+`assets/data.js` afterwards and the published dashboard updates.
 
-| | Followers | Posts | Views |
-|---|---|---|---|
-| Instagram | yes | yes | **no** |
-| TikTok | yes | yes | **no** (lifetime likes instead) |
-| YouTube | yes, rounded | yes | yes |
-| Facebook | page likes | no | no |
+**Run it on Mondays.** A week's post count is the difference between the reading
+at its start and its end, and the TikTok profile read is a single point in time,
+so it has to be taken at the week boundary — Sunday, or Monday morning. Follower
+counts are less sensitive because Social Blade returns daily history.
 
-Instagram and TikTok views exist only inside each account's own analytics, so
-those stay empty rather than being estimated. Threads is not covered at all.
+The Social Blade credentials live in the Claude Code cloud environment that runs
+the collection, not in this repository. The **Collect brand statistics** workflow
+does the same job from GitHub Actions if `SB_CLIENT_ID` and `SB_TOKEN` are added
+as repository secrets; it is manual-only so it does not fail every week without
+them.
+
+To track a new account, add it to `data/accounts.json` under its brand. An
+account the weekly email used to report carries `"email_row"`, naming its row in
+the email, so its follower history continues from the email's numbers.
+
+What can be read without logging in, and what cannot:
+
+| | Followers | Posts | Views | Engagement |
+|---|---|---|---|---|
+| Instagram | yes | yes | **no** | **no** |
+| TikTok | yes, rounded above 10K | yes | **no** | lifetime likes only |
+| YouTube | yes, rounded | yes | yes | no |
+| Facebook | page likes | no | no | no |
+
+Instagram and TikTok impressions, reach and engagements exist only inside each
+account's own analytics, so those stay empty rather than being estimated. Threads
+is not covered at all.
 
 ## Automating the weekly email
 

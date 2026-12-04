@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch public account statistics from Social Blade into data/socialblade/.
+"""Fetch public account statistics from Social Blade into data/series/.
 
 Usage: python3 scripts/collect_socialblade.py [--history default|extended|archive]
                                               [--only platform:handle] [--strict]
@@ -46,9 +46,12 @@ DAILY_FIELDS = {
     "youtube": {"followers": "subs", "views": "views"},
     "facebook": {"followers": "likes"},
 }
+# TikTok's total upload count is left out on purpose: Social Blade's figure
+# contradicts its own daily readings (444 against a series climbing past 688,
+# where TikTok's profile says 721). collect_tiktok_public.py supplies it instead.
 TOTAL_FIELDS = {
     "instagram": {"followers": "followers", "posts": "media"},
-    "tiktok": {"followers": "followers", "posts": "uploads", "likes": "likes"},
+    "tiktok": {"followers": "followers", "likes": "likes"},
     "youtube": {"followers": "subscribers", "posts": "uploads", "views": "views"},
     "facebook": {"followers": "likes"},
 }
@@ -90,6 +93,18 @@ def pick(row, mapping):
     return out
 
 
+def scrub(daily):
+    """Drop post counts of 0 from days when the account demonstrably has posts.
+
+    Social Blade fills a daily row's upload count with 0 when it has no reading,
+    which would otherwise look like every post vanishing and reappearing.
+    """
+    if any((point.get("posts") or 0) > 0 for point in daily.values()):
+        for point in daily.values():
+            if point.get("posts") == 0:
+                del point["posts"]
+
+
 def merge(path, platform, account, body, today):
     """Fold one response into the account's stored series and return the record."""
     record = {"daily": {}}
@@ -104,13 +119,11 @@ def merge(path, platform, account, body, today):
         if len(date) == 10:
             daily.setdefault(date, {}).update(pick(row, DAILY_FIELDS[platform]))
 
-    # The totals are today's reading. They also carry what some daily rows lack —
-    # YouTube's rows have no upload count — so record them as today's point
-    # without overwriting anything the daily history already supplied.
+    # The totals are today's reading. They carry what some daily rows lack —
+    # YouTube's rows have no upload count — so record them as today's point.
     totals = pick(data.get("statistics", {}).get("total", {}), TOTAL_FIELDS[platform])
-    point = daily.setdefault(today, {})
-    for key, value in totals.items():
-        point.setdefault(key, value)
+    daily.setdefault(today, {}).update(totals)
+    scrub(daily)
 
     record.update({
         "platform": platform,
@@ -132,7 +145,7 @@ def merge(path, platform, account, body, today):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--accounts", default="data/accounts.json")
-    ap.add_argument("--out", default="data/socialblade")
+    ap.add_argument("--out", default="data/series")
     ap.add_argument("--history", default="default", choices=["default", "extended", "archive"],
                     help="deeper history costs more credits; default is 30 days")
     ap.add_argument("--only", action="append", default=[], metavar="platform:handle")
@@ -199,7 +212,7 @@ def main():
     # A record of the run itself, so what was and was not collected can be read
     # from the repository rather than from a log that scrolls away.
     os.makedirs(args.out, exist_ok=True)
-    with open(os.path.join(args.out, "last-run.json"), "w") as fh:
+    with open(os.path.join(args.out, "last-run-socialblade.json"), "w") as fh:
         json.dump({
             "date": today,
             "history": args.history,

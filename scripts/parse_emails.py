@@ -23,6 +23,8 @@ import re
 import sys
 from email import policy
 
+import build_tracker
+
 # Every platform label that can head a row, so a new one (YouTube arrived in the
 # 9/14-9/20 email) starts its own row instead of spilling into the one above.
 PLATFORMS = ["Instagram", "Threads", "TikTok", "YouTube", "Twitter", "Facebook", "Bluesky", "TOTALS"]
@@ -220,6 +222,8 @@ def main(src, dest):
         "placeholder_weeks": sum(1 for w in extra if w["placeholder"]),
         "weeks": weeks,
         "demographics": demographics(dest),
+        # Every brand's accounts, from the collected series in data/series/.
+        "tracker": build_tracker.build(os.path.dirname(os.path.abspath(dest)), reported=weeks),
     }
     with open(dest, "w") as fh:
         json.dump(payload, fh, indent=2)

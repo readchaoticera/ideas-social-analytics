@@ -1665,5 +1665,1248 @@ window.CI_DATA = {
         }
       }
     }
-  ]
+  ],
+  "tracker": {
+    "as_of": "2026-12-04",
+    "sources": [
+      "Social Blade",
+      "public TikTok profiles"
+    ],
+    "weeks": [
+      {
+        "week_start": "2026-06-01",
+        "week_end": "2026-06-07",
+        "label": "6/1-6/7",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-06-08",
+        "week_end": "2026-06-14",
+        "label": "6/8-6/14",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-06-15",
+        "week_end": "2026-06-21",
+        "label": "6/15-6/21",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-06-22",
+        "week_end": "2026-06-28",
+        "label": "6/22-6/28",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-06-29",
+        "week_end": "2026-07-05",
+        "label": "6/29-7/5",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-07-06",
+        "week_end": "2026-07-12",
+        "label": "7/6-7/12",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-07-13",
+        "week_end": "2026-07-19",
+        "label": "7/13-7/19",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-07-20",
+        "week_end": "2026-07-26",
+        "label": "7/20-7/26",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-07-27",
+        "week_end": "2026-08-02",
+        "label": "7/27-8/2",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-08-03",
+        "week_end": "2026-08-09",
+        "label": "8/3-8/9",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-08-10",
+        "week_end": "2026-08-16",
+        "label": "8/10-8/16",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-08-17",
+        "week_end": "2026-08-23",
+        "label": "8/17-8/23",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-08-24",
+        "week_end": "2026-08-30",
+        "label": "8/24-8/30",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-08-31",
+        "week_end": "2026-09-06",
+        "label": "8/31-9/6",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-09-07",
+        "week_end": "2026-09-13",
+        "label": "9/7-9/13",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-09-14",
+        "week_end": "2026-09-20",
+        "label": "9/14-9/20",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-09-21",
+        "week_end": "2026-09-27",
+        "label": "9/21-9/27",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-09-28",
+        "week_end": "2026-10-04",
+        "label": "9/28-10/4",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-10-05",
+        "week_end": "2026-10-11",
+        "label": "10/5-10/11",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-10-12",
+        "week_end": "2026-10-18",
+        "label": "10/12-10/18",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-10-19",
+        "week_end": "2026-10-25",
+        "label": "10/19-10/25",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-10-26",
+        "week_end": "2026-11-01",
+        "label": "10/26-11/1",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-11-02",
+        "week_end": "2026-11-08",
+        "label": "11/2-11/8",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-11-09",
+        "week_end": "2026-11-15",
+        "label": "11/9-11/15",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-11-16",
+        "week_end": "2026-11-22",
+        "label": "11/16-11/22",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-11-23",
+        "week_end": "2026-11-29",
+        "label": "11/23-11/29",
+        "in_progress": false
+      },
+      {
+        "week_start": "2026-11-30",
+        "week_end": "2026-12-06",
+        "label": "11/30-12/6",
+        "in_progress": true
+      }
+    ],
+    "brands": [
+      {
+        "key": "crooked-ideas",
+        "name": "Crooked Ideas",
+        "accounts": [
+          {
+            "platform": "instagram",
+            "platform_label": "Instagram",
+            "handle": "crookedideas",
+            "url": "https://www.instagram.com/crookedideas/",
+            "collected": true,
+            "weeks": [
+              {
+                "week_start": "2026-06-01",
+                "week_end": "2026-06-07",
+                "label": "6/1-6/7",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 11545,
+                "follower_growth": null,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-06-08",
+                "week_end": "2026-06-14",
+                "label": "6/8-6/14",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 12899,
+                "follower_growth": 1354,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-06-15",
+                "week_end": "2026-06-21",
+                "label": "6/15-6/21",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 13146,
+                "follower_growth": 247,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-06-22",
+                "week_end": "2026-06-28",
+                "label": "6/22-6/28",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 13324,
+                "follower_growth": 178,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-06-29",
+                "week_end": "2026-07-05",
+                "label": "6/29-7/5",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 13367,
+                "follower_growth": 43,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-07-06",
+                "week_end": "2026-07-12",
+                "label": "7/6-7/12",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 13542,
+                "follower_growth": 175,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-07-13",
+                "week_end": "2026-07-19",
+                "label": "7/13-7/19",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 13920,
+                "follower_growth": 378,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-07-20",
+                "week_end": "2026-07-26",
+                "label": "7/20-7/26",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 14106,
+                "follower_growth": 186,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-07-27",
+                "week_end": "2026-08-02",
+                "label": "7/27-8/2",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 14176,
+                "follower_growth": 70,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-08-03",
+                "week_end": "2026-08-09",
+                "label": "8/3-8/9",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 14239,
+                "follower_growth": 63,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-08-10",
+                "week_end": "2026-08-16",
+                "label": "8/10-8/16",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 14359,
+                "follower_growth": 120,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-08-17",
+                "week_end": "2026-08-23",
+                "label": "8/17-8/23",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 14668,
+                "follower_growth": 309,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-08-24",
+                "week_end": "2026-08-30",
+                "label": "8/24-8/30",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 14907,
+                "follower_growth": 239,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-08-31",
+                "week_end": "2026-09-06",
+                "label": "8/31-9/6",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 16360,
+                "follower_growth": 1453,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-09-07",
+                "week_end": "2026-09-13",
+                "label": "9/7-9/13",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 16781,
+                "follower_growth": 421,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-09-14",
+                "week_end": "2026-09-20",
+                "label": "9/14-9/20",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 17177,
+                "follower_growth": 396,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-09-21",
+                "week_end": "2026-09-27",
+                "label": "9/21-9/27",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 17326,
+                "follower_growth": 149,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-09-28",
+                "week_end": "2026-10-04",
+                "label": "9/28-10/4",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 17738,
+                "follower_growth": 412,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-10-05",
+                "week_end": "2026-10-11",
+                "label": "10/5-10/11",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 17929,
+                "follower_growth": 191,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-10-12",
+                "week_end": "2026-10-18",
+                "label": "10/12-10/18",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 18137,
+                "follower_growth": 208,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-10-19",
+                "week_end": "2026-10-25",
+                "label": "10/19-10/25",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 18261,
+                "follower_growth": 124,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-10-26",
+                "week_end": "2026-11-01",
+                "label": "10/26-11/1",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 18333,
+                "follower_growth": 72,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-11-02",
+                "week_end": "2026-11-08",
+                "label": "11/2-11/8",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 19985,
+                "follower_growth": 1652,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-11-09",
+                "week_end": "2026-11-15",
+                "label": "11/9-11/15",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 20450,
+                "follower_growth": 465,
+                "posts": 18,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-11-16",
+                "week_end": "2026-11-22",
+                "label": "11/16-11/22",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 20730,
+                "follower_growth": 280,
+                "posts": 19,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-11-23",
+                "week_end": "2026-11-29",
+                "label": "11/23-11/29",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 20900,
+                "follower_growth": 170,
+                "posts": 14,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-11-30",
+                "week_end": "2026-12-06",
+                "label": "11/30-12/6",
+                "in_progress": true,
+                "source": "collected",
+                "notes": {},
+                "followers": 21007,
+                "follower_growth": 107,
+                "posts": 8,
+                "views": null,
+                "likes": null
+              }
+            ],
+            "display_name": "Crooked Ideas",
+            "tracked_since": "2026-06-01",
+            "collected_since": "2026-11-05",
+            "as_of": "2026-12-04",
+            "follower_step": 1,
+            "current": {
+              "followers": 21007,
+              "posts": 821,
+              "views": null,
+              "likes": null
+            }
+          },
+          {
+            "platform": "tiktok",
+            "platform_label": "TikTok",
+            "handle": "crooked.ideas",
+            "url": "https://www.tiktok.com/@crooked.ideas",
+            "collected": true,
+            "weeks": [
+              {
+                "week_start": "2026-06-01",
+                "week_end": "2026-06-07",
+                "label": "6/1-6/7",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 7204,
+                "follower_growth": null,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-06-08",
+                "week_end": "2026-06-14",
+                "label": "6/8-6/14",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 7275,
+                "follower_growth": 71,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-06-15",
+                "week_end": "2026-06-21",
+                "label": "6/15-6/21",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 7326,
+                "follower_growth": 51,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-06-22",
+                "week_end": "2026-06-28",
+                "label": "6/22-6/28",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 7361,
+                "follower_growth": 35,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-06-29",
+                "week_end": "2026-07-05",
+                "label": "6/29-7/5",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 7380,
+                "follower_growth": 19,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-07-06",
+                "week_end": "2026-07-12",
+                "label": "7/6-7/12",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 7384,
+                "follower_growth": 4,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-07-13",
+                "week_end": "2026-07-19",
+                "label": "7/13-7/19",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 7391,
+                "follower_growth": 7,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-07-20",
+                "week_end": "2026-07-26",
+                "label": "7/20-7/26",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 7410,
+                "follower_growth": 19,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-07-27",
+                "week_end": "2026-08-02",
+                "label": "7/27-8/2",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 7425,
+                "follower_growth": 15,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-08-03",
+                "week_end": "2026-08-09",
+                "label": "8/3-8/9",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 7429,
+                "follower_growth": 4,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-08-10",
+                "week_end": "2026-08-16",
+                "label": "8/10-8/16",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 7464,
+                "follower_growth": 35,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-08-17",
+                "week_end": "2026-08-23",
+                "label": "8/17-8/23",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 7493,
+                "follower_growth": 29,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-08-24",
+                "week_end": "2026-08-30",
+                "label": "8/24-8/30",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 7525,
+                "follower_growth": 32,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-08-31",
+                "week_end": "2026-09-06",
+                "label": "8/31-9/6",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 9490,
+                "follower_growth": 1965,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-09-07",
+                "week_end": "2026-09-13",
+                "label": "9/7-9/13",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 10214,
+                "follower_growth": 724,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-09-14",
+                "week_end": "2026-09-20",
+                "label": "9/14-9/20",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 10536,
+                "follower_growth": 322,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-09-21",
+                "week_end": "2026-09-27",
+                "label": "9/21-9/27",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 10669,
+                "follower_growth": 133,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-09-28",
+                "week_end": "2026-10-04",
+                "label": "9/28-10/4",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 10956,
+                "follower_growth": 287,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-10-05",
+                "week_end": "2026-10-11",
+                "label": "10/5-10/11",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 11382,
+                "follower_growth": 426,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-10-12",
+                "week_end": "2026-10-18",
+                "label": "10/12-10/18",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 11690,
+                "follower_growth": 308,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-10-19",
+                "week_end": "2026-10-25",
+                "label": "10/19-10/25",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 11996,
+                "follower_growth": 306,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-10-26",
+                "week_end": "2026-11-01",
+                "label": "10/26-11/1",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 12139,
+                "follower_growth": 143,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-11-02",
+                "week_end": "2026-11-08",
+                "label": "11/2-11/8",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 12261,
+                "follower_growth": 122,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-11-09",
+                "week_end": "2026-11-15",
+                "label": "11/9-11/15",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 12308,
+                "follower_growth": 47,
+                "posts": null,
+                "views": null,
+                "likes": 2500
+              },
+              {
+                "week_start": "2026-11-16",
+                "week_end": "2026-11-22",
+                "label": "11/16-11/22",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 12367,
+                "follower_growth": 59,
+                "posts": null,
+                "views": null,
+                "likes": 2100
+              },
+              {
+                "week_start": "2026-11-23",
+                "week_end": "2026-11-29",
+                "label": "11/23-11/29",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 12388,
+                "follower_growth": 21,
+                "posts": null,
+                "views": null,
+                "likes": 1100
+              },
+              {
+                "week_start": "2026-11-30",
+                "week_end": "2026-12-06",
+                "label": "11/30-12/6",
+                "in_progress": true,
+                "source": "collected",
+                "notes": {},
+                "followers": 12400,
+                "follower_growth": 12,
+                "posts": null,
+                "views": null,
+                "likes": 500
+              }
+            ],
+            "display_name": "Crooked Ideas",
+            "tracked_since": "2026-06-01",
+            "collected_since": "2026-11-03",
+            "as_of": "2026-12-04",
+            "follower_step": 100,
+            "current": {
+              "followers": 12400,
+              "posts": 721,
+              "views": null,
+              "likes": 339600
+            }
+          }
+        ]
+      },
+      {
+        "key": "anti-doom-club",
+        "name": "Anti-Doom Club",
+        "accounts": [
+          {
+            "platform": "instagram",
+            "platform_label": "Instagram",
+            "handle": "theantidoomclub",
+            "url": "https://www.instagram.com/theantidoomclub/",
+            "collected": true,
+            "weeks": [
+              {
+                "week_start": "2026-11-30",
+                "week_end": "2026-12-06",
+                "label": "11/30-12/6",
+                "in_progress": true,
+                "source": "collected",
+                "notes": {},
+                "followers": 647,
+                "follower_growth": null,
+                "posts": null,
+                "views": null,
+                "likes": null
+              }
+            ],
+            "display_name": "Anti-Doom Club",
+            "tracked_since": "2026-12-04",
+            "collected_since": "2026-12-04",
+            "as_of": "2026-12-04",
+            "follower_step": 1,
+            "current": {
+              "followers": 647,
+              "posts": 3,
+              "views": null,
+              "likes": null
+            }
+          },
+          {
+            "platform": "tiktok",
+            "platform_label": "TikTok",
+            "handle": "theantidoomclub",
+            "url": "https://www.tiktok.com/@theantidoomclub",
+            "collected": true,
+            "weeks": [
+              {
+                "week_start": "2026-11-30",
+                "week_end": "2026-12-06",
+                "label": "11/30-12/6",
+                "in_progress": true,
+                "source": "collected",
+                "notes": {},
+                "followers": 2,
+                "follower_growth": null,
+                "posts": null,
+                "views": null,
+                "likes": null
+              }
+            ],
+            "display_name": null,
+            "tracked_since": "2026-12-04",
+            "collected_since": "2026-12-04",
+            "as_of": "2026-12-04",
+            "follower_step": 1,
+            "current": {
+              "followers": 2,
+              "posts": 0,
+              "views": null,
+              "likes": 0
+            }
+          },
+          {
+            "platform": "youtube",
+            "platform_label": "YouTube",
+            "handle": "AntiDoomClub",
+            "url": "https://www.youtube.com/@AntiDoomClub",
+            "collected": true,
+            "weeks": [
+              {
+                "week_start": "2026-09-14",
+                "week_end": "2026-09-20",
+                "label": "9/14-9/20",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 46,
+                "follower_growth": null,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-09-21",
+                "week_end": "2026-09-27",
+                "label": "9/21-9/27",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 76,
+                "follower_growth": 30,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-09-28",
+                "week_end": "2026-10-04",
+                "label": "9/28-10/4",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 85,
+                "follower_growth": 9,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-10-05",
+                "week_end": "2026-10-11",
+                "label": "10/5-10/11",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 89,
+                "follower_growth": 4,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-10-12",
+                "week_end": "2026-10-18",
+                "label": "10/12-10/18",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 92,
+                "follower_growth": 3,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-10-19",
+                "week_end": "2026-10-25",
+                "label": "10/19-10/25",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 100,
+                "follower_growth": 8,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-10-26",
+                "week_end": "2026-11-01",
+                "label": "10/26-11/1",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 407,
+                "follower_growth": 307,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-11-02",
+                "week_end": "2026-11-08",
+                "label": "11/2-11/8",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 2930,
+                "follower_growth": 2523,
+                "posts": null,
+                "views": null,
+                "likes": null
+              },
+              {
+                "week_start": "2026-11-09",
+                "week_end": "2026-11-15",
+                "label": "11/9-11/15",
+                "in_progress": false,
+                "source": "email",
+                "notes": {
+                  "views": "The running views count fell by 10,305 during this week (content removed or made private); only the increases are counted."
+                },
+                "followers": 3820,
+                "follower_growth": 890,
+                "posts": null,
+                "views": 1303,
+                "likes": null
+              },
+              {
+                "week_start": "2026-11-16",
+                "week_end": "2026-11-22",
+                "label": "11/16-11/22",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 4070,
+                "follower_growth": 250,
+                "posts": null,
+                "views": 195,
+                "likes": null
+              },
+              {
+                "week_start": "2026-11-23",
+                "week_end": "2026-11-29",
+                "label": "11/23-11/29",
+                "in_progress": false,
+                "source": "email",
+                "notes": {},
+                "followers": 4160,
+                "follower_growth": 90,
+                "posts": null,
+                "views": 38,
+                "likes": null
+              },
+              {
+                "week_start": "2026-11-30",
+                "week_end": "2026-12-06",
+                "label": "11/30-12/6",
+                "in_progress": true,
+                "source": "collected",
+                "notes": {},
+                "followers": 4200,
+                "follower_growth": 40,
+                "posts": null,
+                "views": 18,
+                "likes": null
+              }
+            ],
+            "display_name": "Anti-Doom Club",
+            "tracked_since": "2026-09-14",
+            "collected_since": "2026-11-05",
+            "as_of": "2026-12-04",
+            "follower_step": 10,
+            "current": {
+              "followers": 4200,
+              "posts": 3,
+              "views": 6694,
+              "likes": null
+            }
+          }
+        ]
+      },
+      {
+        "key": "present-tense",
+        "name": "Present Tense",
+        "accounts": [
+          {
+            "platform": "instagram",
+            "platform_label": "Instagram",
+            "handle": "presenttense.lol",
+            "url": "https://www.instagram.com/presenttense.lol/",
+            "collected": true,
+            "weeks": [
+              {
+                "week_start": "2026-11-30",
+                "week_end": "2026-12-06",
+                "label": "11/30-12/6",
+                "in_progress": true,
+                "source": "collected",
+                "notes": {},
+                "followers": 15715,
+                "follower_growth": null,
+                "posts": null,
+                "views": null,
+                "likes": null
+              }
+            ],
+            "display_name": "Present Tense",
+            "tracked_since": "2026-12-04",
+            "collected_since": "2026-12-04",
+            "as_of": "2026-12-04",
+            "follower_step": 1,
+            "current": {
+              "followers": 15715,
+              "posts": 51,
+              "views": null,
+              "likes": null
+            }
+          },
+          {
+            "platform": "tiktok",
+            "platform_label": "TikTok",
+            "handle": "presenttense.lol",
+            "url": "https://www.tiktok.com/@presenttense.lol",
+            "collected": true,
+            "weeks": [
+              {
+                "week_start": "2026-11-30",
+                "week_end": "2026-12-06",
+                "label": "11/30-12/6",
+                "in_progress": true,
+                "source": "collected",
+                "notes": {},
+                "followers": 171,
+                "follower_growth": null,
+                "posts": null,
+                "views": null,
+                "likes": null
+              }
+            ],
+            "display_name": "Present Tense",
+            "tracked_since": "2026-12-04",
+            "collected_since": "2026-12-04",
+            "as_of": "2026-12-04",
+            "follower_step": 1,
+            "current": {
+              "followers": 171,
+              "posts": 0,
+              "views": null,
+              "likes": 0
+            }
+          }
+        ]
+      }
+    ]
+  }
 };

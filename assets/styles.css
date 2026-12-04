@@ -487,6 +487,58 @@ tr.provisional th[scope="row"], tr.provisional td { color: var(--ink-secondary);
   vertical-align: middle;
 }
 
+/* ---------- Brand tracker ---------- */
+
+#tracker .tiles { margin-block: 0 16px; }
+#tracker-table .table-wrap { margin-top: 0; }
+
+.brand-head { margin-top: 36px; align-items: center; }
+.brand-head .linkish { margin-left: auto; }
+
+tr.group th {
+  text-align: left;
+  background: var(--surface-raised);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+tbody tr.group:hover th { background: var(--surface-raised); }
+
+th[scope="row"] a { color: var(--ink); font-weight: 600; text-underline-offset: 2px; }
+th[scope="row"] a:hover { color: var(--blue); }
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.card.empty { grid-column: 1 / -1; }
+.card.empty h3 { font-size: clamp(22px, 2.6vw, 30px); }
+.card.empty .card-sub { max-width: 60ch; }
+
+/* The email-era charts below are a closed record; set them off from the live part. */
+.era {
+  margin-top: 64px;
+  padding-top: 22px;
+  border-top: 2px solid var(--ink);
+}
+.era h2 {
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 900;
+  font-stretch: 104%;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  color: var(--blue);
+}
+.era p { margin: 0; max-width: 78ch; font-size: 14px; color: var(--ink-secondary); }
+
 /* ---------- Footer ---------- */
 
 footer {
