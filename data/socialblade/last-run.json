@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-04",
+  "history": "default",
+  "collected": [
+    {
+      "brand": "Crooked Ideas",
+      "platform": "instagram",
+      "handle": "crookedideas",
+      "totals": {
+        "followers": 21007,
+        "posts": 821
+      },
+      "days_stored": 30
+    },
+    {
+      "brand": "Crooked Ideas",
+      "platform": "tiktok",
+      "handle": "crooked.ideas",
+      "totals": {
+        "followers": 12400,
+        "posts": 444,
+        "likes": 339600
+      },
+      "days_stored": 30
+    },
+    {
+      "brand": "Anti-Doom Club",
+      "platform": "instagram",
+      "handle": "theantidoomclub",
+      "totals": {
+        "followers": 647,
+        "posts": 3
+      },
+      "days_stored": 1
+    },
+    {
+      "brand": "Anti-Doom Club",
+      "platform": "youtube",
+      "handle": "AntiDoomClub",
+      "totals": {
+        "followers": 4200,
+        "posts": 3,
+        "views": 6694
+      },
+      "days_stored": 30
+    },
+    {
+      "brand": "Present Tense",
+      "platform": "instagram",
+      "handle": "presenttense.lol",
+      "totals": {
+        "followers": 15715,
+        "posts": 51
+      },
+      "days_stored": 30
+    },
+    {
+      "brand": "Present Tense",
+      "platform": "tiktok",
+      "handle": "presenttense.lol",
+      "totals": {
+        "followers": 171,
+        "posts": 0,
+        "likes": 0
+      },
+      "days_stored": 1
+    }
+  ],
+  "failed": [
+    {
+      "brand": "Anti-Doom Club",
+      "platform": "tiktok",
+      "handle": "theantidoomclub",
+      "reason": "query 'theantidoomclub' not found (404)"
+    }
+  ],
+  "credits_remaining": 1103
+}
