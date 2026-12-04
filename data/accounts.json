@@ -1,0 +1,30 @@
+{
+  "_comment": "The accounts the dashboard tracks, grouped by brand. scripts/collect_socialblade.py reads this and fetches each one from Social Blade. 'handle' is what appears in the profile URL; 'query' overrides what is sent to Social Blade when the handle is not what it indexes by (YouTube is looked up by channel id, which survives a handle change). Threads is not listed because Social Blade does not cover it.",
+  "brands": [
+    {
+      "key": "crooked-ideas",
+      "name": "Crooked Ideas",
+      "accounts": [
+        { "platform": "instagram", "handle": "crookedideas" },
+        { "platform": "tiktok", "handle": "crooked.ideas" }
+      ]
+    },
+    {
+      "key": "anti-doom-club",
+      "name": "Anti-Doom Club",
+      "accounts": [
+        { "platform": "instagram", "handle": "theantidoomclub" },
+        { "platform": "tiktok", "handle": "theantidoomclub" },
+        { "platform": "youtube", "handle": "AntiDoomClub", "query": "UCv_-5FdqntUc30Eutu5iBOQ" }
+      ]
+    },
+    {
+      "key": "present-tense",
+      "name": "Present Tense",
+      "accounts": [
+        { "platform": "instagram", "handle": "presenttense.lol" },
+        { "platform": "tiktok", "handle": "presenttense.lol" }
+      ]
+    }
+  ]
+}

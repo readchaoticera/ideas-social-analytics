@@ -20,6 +20,9 @@ scripts/parse_emails.py  reads .eml files and writes both generated files
 scripts/ingest_email.py  keeps one email's Crooked Ideas section in data/emails/
 scripts/gmail-forwarder.gs  Apps Script that forwards the weekly email to GitHub
 data/emails/             the stored Crooked Ideas sections, one file per week
+data/accounts.json       the accounts tracked, grouped by brand
+data/socialblade/        daily series per account, collected from Social Blade
+scripts/collect_socialblade.py  fetches every account in accounts.json
 .github/workflows/       the Action that ingests an email and rebuilds the data
 ```
 
@@ -62,7 +65,39 @@ up — charts, tiles, table and CSV all read the same file.
 the same parser reads it. That is what lives in `data/emails/`, which is why the
 full dataset can be rebuilt from this repository alone.
 
+## Collecting from Social Blade
+
+The weekly email ended in December 2026. Its replacement reads public statistics
+from Social Blade, which needs no login to any of the accounts themselves.
+
+`data/accounts.json` lists the accounts by brand. The **Collect from Social
+Blade** workflow fetches each one every Monday and commits the result to
+`data/socialblade/`, one file per account holding its daily series. It needs two
+repository secrets — **Settings → Secrets and variables → Actions**:
+
+- `SB_CLIENT_ID` and `SB_TOKEN`, from the Social Blade API dashboard.
+
+Run it by hand from the Actions tab at any time; the `history` input pulls a
+deeper backfill at a higher credit cost. To track a new account, add it to
+`data/accounts.json`.
+
+What Social Blade carries, and what it does not:
+
+| | Followers | Posts | Views |
+|---|---|---|---|
+| Instagram | yes | yes | **no** |
+| TikTok | yes | yes | **no** (lifetime likes instead) |
+| YouTube | yes, rounded | yes | yes |
+| Facebook | page likes | no | no |
+
+Instagram and TikTok views exist only inside each account's own analytics, so
+those stay empty rather than being estimated. Threads is not covered at all.
+
 ## Automating the weekly email
+
+> The email this section automates has ended; it is kept for the record and for
+> reprocessing old weeks.
+
 
 Three pieces: a Gmail script that forwards the email, a token so it can reach
 GitHub, and an Action that does the work.

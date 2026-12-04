@@ -1,0 +1,59 @@
+name: Collect from Social Blade
+
+# Fetches every account in data/accounts.json from Social Blade and commits the
+# updated series. Weekly is enough: each call returns 30 days of daily history,
+# so the stored series stays daily and a missed run heals on the next one.
+#
+# Needs two repository secrets: SB_CLIENT_ID and SB_TOKEN.
+
+on:
+  schedule:
+    # Mondays 15:00 UTC, after the Mon-Sun week has closed and Social Blade has
+    # had time to post Sunday's numbers.
+    - cron: '0 15 * * 1'
+  workflow_dispatch:
+    inputs:
+      history:
+        description: 'History depth. Deeper costs more credits; use for a one-off backfill.'
+        type: choice
+        default: default
+        options: [default, extended, archive]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-socialblade
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Collect
+        env:
+          SB_CLIENT_ID: ${{ secrets.SB_CLIENT_ID }}
+          SB_TOKEN: ${{ secrets.SB_TOKEN }}
+          HISTORY: ${{ inputs.history || 'default' }}
+        run: python3 scripts/collect_socialblade.py --history "$HISTORY"
+
+      - name: Commit if anything changed
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/socialblade
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "Collect Social Blade statistics for $(date -u +%Y-%m-%d)"
+          git pull --rebase --autostash
+          git push
